@@ -84,3 +84,12 @@ __pycache__/
 # ML-Agents 학습 결과 / 임시 파일
 results/
 summaries/
+
+# 하위 Unity 프로젝트 캐시/빌드 폴더 (루트 .gitignore 기준)
+AI-Model-Unity/Library/
+AI-Model-Unity/[Tt]emp/
+AI-Model-Unity/[Oo]bj/
+AI-Model-Unity/[Bb]uild/
+AI-Model-Unity/[Bb]uilds/
+AI-Model-Unity/[Ll]ogs/
+AI-Model-Unity/[Uu]ser[Ss]ettings/
