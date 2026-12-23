@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
@@ -8,6 +7,8 @@ public class ModelAgent : Agent
 {
     private Rigidbody rb;
     private Transform target;
+
+    private float previousDistanceToTarget;
 
     public float moveForce = 10f;
 
@@ -34,6 +35,9 @@ public class ModelAgent : Agent
         target.localPosition = new Vector3(
             randomX, 0.5f, randomZ
         );
+
+        // 새 에피소드의 최초 거리 저장
+        previousDistanceToTarget = GetDistanceToTarget();
     }
 
     // 모델이 현재 상황을 관찰하는 함수
@@ -50,6 +54,22 @@ public class ModelAgent : Agent
         sensor.AddObservation(rb.linearVelocity.z / 10f);
     }
 
+    // 목표물까지의 거리 계산
+    private float GetDistanceToTarget()
+    {
+        Vector2 agentPosition = new Vector2(
+            transform.localPosition.x,
+            transform.localPosition.z
+        );
+
+        Vector2 targetPosition = new Vector2(
+            target.localPosition.x,
+            target.localPosition.z
+        );
+
+        return Vector2.Distance(agentPosition, targetPosition);
+    }
+
     // AI가 선택한 행동을 실제 물리 움직임으로 변환하는 함수
     public override void OnActionReceived(ActionBuffers actions)
     {
@@ -60,8 +80,17 @@ public class ModelAgent : Agent
 
         rb.AddForce(movement * moveForce);
 
-        // 매 행동마다 작은 시간 비용 부여
-        AddReward(-0.001f);
+        // 현재 Target까지의 거리 계산
+        float currentDistance = GetDistanceToTarget();
+
+        // 가까워졌으면 양수, 멀어졌으면 음수
+        float distanceReward = previousDistanceToTarget - currentDistance;
+
+        // 거리 변화에 따른 보상 지급
+        AddReward(distanceReward * 0.1f);
+
+        // 다음 비교를 위해 거리 갱신
+        previousDistanceToTarget = currentDistance;
     }
 
     private void OnTriggerEnter(Collider other)

@@ -84,7 +84,7 @@
       }
     },
     "com.unity.ml-agents": {
-      "version": "file:C:/Users/pjh20/OneDrive/문서/github/AI-RL-Project/ml-agents/com.unity.ml-agents",
+      "version": "file:C:/AI-RL-Project/ml-agents/com.unity.ml-agents",
       "depth": 0,
       "source": "local",
       "dependencies": {

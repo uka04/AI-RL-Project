@@ -676,9 +676,9 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 0}
+  m_Model: {fileID: 5022602860645237092, guid: 9a4b26c55beb56c49b06b8bdb5ee98f6, type: 3}
   m_InferenceDevice: 0
-  m_BehaviorType: 0
+  m_BehaviorType: 2
   m_BehaviorName: Model1
   TeamId: 0
   m_UseChildSensors: 1
@@ -701,7 +701,7 @@ MonoBehaviour:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
   MaxStep: 500
-  moveForce: 10
+  moveForce: 20
 --- !u!1 &1689711392
 GameObject:
   m_ObjectHideFlags: 0
