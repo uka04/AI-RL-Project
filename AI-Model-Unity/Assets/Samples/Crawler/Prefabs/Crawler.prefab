@@ -3266,7 +3266,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: a3bdff3c6ec69fa428c03db5ea51c84c, type: 3}
+  m_Model: {fileID: 5022602860645237092, guid: de134fc2881f90049bfb2679e62044cf, type: 3}
   m_InferenceDevice: 2
   m_BehaviorType: 2
   m_BehaviorName: Crawler
