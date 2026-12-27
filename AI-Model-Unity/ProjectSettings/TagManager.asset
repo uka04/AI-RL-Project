@@ -5,15 +5,20 @@ TagManager:
   serializedVersion: 3
   tags:
   - Target
+  - agent
+  - ground
+  - target
+  - Wall
+  - Predator
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Predator
   - Water
   - UI
-  - 
-  - 
+  - Prey
+  - Wall
   - 
   - 
   - 
