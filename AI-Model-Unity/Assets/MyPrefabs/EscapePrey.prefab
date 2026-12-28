@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1999260129047544}
   - component: {fileID: 1026392852123669675}
   - component: {fileID: 6825662299972052590}
+  - component: {fileID: 4573858297800805889}
   m_Layer: 6
   m_Name: leg5
   m_TagString: agent
@@ -207,6 +208,18 @@ MonoBehaviour:
   penalizeGroundContact: 0
   groundContactPenalty: -1
   touchingGround: 0
+--- !u!114 &4573858297800805889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174893983181136836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a7ca48ea4b6e842b1b647b28473ab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreyCaptureDetector
 --- !u!1 &1532712376290069044
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,6 +323,7 @@ GameObject:
   - component: {fileID: 7894540993382891087}
   - component: {fileID: 4404221503041357698}
   - component: {fileID: 5560169830127096876}
+  - component: {fileID: 2650208361705637443}
   m_Layer: 6
   m_Name: leg4
   m_TagString: agent
@@ -504,6 +518,18 @@ MonoBehaviour:
   penalizeGroundContact: 0
   groundContactPenalty: -1
   touchingGround: 0
+--- !u!114 &2650208361705637443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2150163599492406178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a7ca48ea4b6e842b1b647b28473ab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreyCaptureDetector
 --- !u!1 &2842470218867596948
 GameObject:
   m_ObjectHideFlags: 0
@@ -759,6 +785,7 @@ GameObject:
   - component: {fileID: 4845971000566026488}
   - component: {fileID: 4845971000566026490}
   - component: {fileID: 4845971000566026491}
+  - component: {fileID: 3538845627974963901}
   m_Layer: 6
   m_Name: leg2
   m_TagString: agent
@@ -953,6 +980,18 @@ MonoBehaviour:
   penalizeGroundContact: 0
   groundContactPenalty: -1
   touchingGround: 0
+--- !u!114 &3538845627974963901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4845971000566026489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a7ca48ea4b6e842b1b647b28473ab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreyCaptureDetector
 --- !u!1 &4845971000697267374
 GameObject:
   m_ObjectHideFlags: 0
@@ -1146,6 +1185,7 @@ GameObject:
   - component: {fileID: 4845971000943818053}
   - component: {fileID: 4845971000943818055}
   - component: {fileID: 4845971000943818052}
+  - component: {fileID: 3172492462956705498}
   m_Layer: 6
   m_Name: leg3
   m_TagString: agent
@@ -1340,6 +1380,18 @@ MonoBehaviour:
   penalizeGroundContact: 0
   groundContactPenalty: -1
   touchingGround: 0
+--- !u!114 &3172492462956705498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4845971000943818050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a7ca48ea4b6e842b1b647b28473ab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreyCaptureDetector
 --- !u!1 &4845971001114446569
 GameObject:
   m_ObjectHideFlags: 0
@@ -1533,6 +1585,7 @@ GameObject:
   - component: {fileID: 4845971001325249072}
   - component: {fileID: 4845971001325249074}
   - component: {fileID: 4845971001325249075}
+  - component: {fileID: 6958836441510689904}
   m_Layer: 6
   m_Name: leg1
   m_TagString: agent
@@ -1727,6 +1780,18 @@ MonoBehaviour:
   penalizeGroundContact: 0
   groundContactPenalty: -1
   touchingGround: 0
+--- !u!114 &6958836441510689904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4845971001325249073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a7ca48ea4b6e842b1b647b28473ab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreyCaptureDetector
 --- !u!1 &4845971001327158050
 GameObject:
   m_ObjectHideFlags: 0
@@ -1740,6 +1805,7 @@ GameObject:
   - component: {fileID: 4845971001327158053}
   - component: {fileID: 4845971001327158055}
   - component: {fileID: 4845971001327158052}
+  - component: {fileID: 1675432064724543924}
   m_Layer: 6
   m_Name: leg0
   m_TagString: agent
@@ -1934,6 +2000,18 @@ MonoBehaviour:
   penalizeGroundContact: 0
   groundContactPenalty: -1
   touchingGround: 0
+--- !u!114 &1675432064724543924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4845971001327158050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a7ca48ea4b6e842b1b647b28473ab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreyCaptureDetector
 --- !u!1 &4845971001588102158
 GameObject:
   m_ObjectHideFlags: 0
@@ -1948,6 +2026,7 @@ GameObject:
   - component: {fileID: 4845971001588102147}
   - component: {fileID: 4845971001588102145}
   - component: {fileID: 4845971001588102144}
+  - component: {fileID: 698969717257633924}
   m_Layer: 6
   m_Name: Body
   m_TagString: agent
@@ -2099,9 +2178,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   agent: {fileID: 0}
   agentDoneOnGroundContact: 1
-  penalizeGroundContact: 1
+  penalizeGroundContact: 0
   groundContactPenalty: -1
   touchingGround: 0
+--- !u!114 &698969717257633924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4845971001588102158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a7ca48ea4b6e842b1b647b28473ab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreyCaptureDetector
 --- !u!1 &4845971001715176661
 GameObject:
   m_ObjectHideFlags: 0
@@ -2114,7 +2205,6 @@ GameObject:
   - component: {fileID: 4845971001715176648}
   - component: {fileID: 4845971001715176662}
   - component: {fileID: 4845971001715176660}
-  - component: {fileID: 8968436865147081600}
   - component: {fileID: 5095863700680193760}
   - component: {fileID: 6829777765202707125}
   m_Layer: 6
@@ -2163,10 +2253,10 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: f45c7aeaba25efe4c808a953e033ad35, type: 3}
+  m_Model: {fileID: 0}
   m_InferenceDevice: 2
-  m_BehaviorType: 2
-  m_BehaviorName: Prey
+  m_BehaviorType: 0
+  m_BehaviorName: EscapePrey
   TeamId: 0
   m_UseChildSensors: 1
   m_UseChildActuators: 1
@@ -2201,30 +2291,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debugCommandLineOverride: 
---- !u!114 &8968436865147081600
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4845971001715176661}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df0f8be9a37d6486498061e2cbc4cd94, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  RootBody: {fileID: 4845971001588102145}
-  VirtualRoot: {fileID: 2270141184585723037}
-  Settings:
-    UseModelSpaceTranslations: 1
-    UseModelSpaceRotations: 1
-    UseLocalSpaceTranslations: 0
-    UseLocalSpaceRotations: 1
-    UseModelSpaceLinearVelocity: 1
-    UseLocalSpaceLinearVelocity: 0
-    UseJointPositionsAndAngles: 0
-    UseJointForces: 0
-  sensorName: 
 --- !u!114 &5095863700680193760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2240,7 +2306,7 @@ MonoBehaviour:
   agentParameters:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
-  MaxStep: 5000
+  MaxStep: 0
   m_TargetWalkingSpeed: 5
   predatorTarget: {fileID: 0}
   body: {fileID: 4845971001588102148}
@@ -2536,10 +2602,5 @@ PrefabInstance:
 --- !u!4 &2270141184585723026 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2591864627249999504, guid: 72f745913c5a34df5aaadd5c1f0024cb, type: 3}
-  m_PrefabInstance: {fileID: 4357529801223143938}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2270141184585723037 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2591864627249999519, guid: 72f745913c5a34df5aaadd5c1f0024cb, type: 3}
   m_PrefabInstance: {fileID: 4357529801223143938}
   m_PrefabAsset: {fileID: 0}

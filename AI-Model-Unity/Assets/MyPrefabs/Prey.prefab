@@ -325,7 +325,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2150163599492406178}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.61237246, y: -0.3535534, z: -0.61237246, w: 0.3535534}
+  m_LocalRotation: {x: -0.61237246, y: -0.3535534, z: -0.61237246, w: 0.35355344}
   m_LocalPosition: {x: 1.0928204, y: -0.5500001, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1693,8 +1693,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4845971001327158050}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.83651626, y: -0.22414382, z: -0.12940949, w: 0.482963}
-  m_LocalPosition: {x: 0.6, y: -0.49641037, z: -0.94637966}
+  m_LocalRotation: {x: -0.83651626, y: -0.22414382, z: -0.12940949, w: 0.48296303}
+  m_LocalPosition: {x: 0.6, y: -0.49641037, z: -0.9463798}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1909,12 +1909,12 @@ Transform:
   - {fileID: 4845971001114446568}
   - {fileID: 4845971001730692037}
   - {fileID: 4845971000262255015}
-  - {fileID: 2651717496826309919}
-  - {fileID: 4845971001327157979}
-  - {fileID: 6074612363621995996}
   - {fileID: 4845971001325249078}
   - {fileID: 4845971000566026494}
   - {fileID: 4845971000943818107}
+  - {fileID: 4845971001327157979}
+  - {fileID: 2651717496826309919}
+  - {fileID: 6074612363621995996}
   m_Father: {fileID: 4845971001715176651}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4845971001588102149
@@ -2100,9 +2100,9 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: f45c7aeaba25efe4c808a953e033ad35, type: 3}
+  m_Model: {fileID: 0}
   m_InferenceDevice: 2
-  m_BehaviorType: 2
+  m_BehaviorType: 0
   m_BehaviorName: Prey
   TeamId: 0
   m_UseChildSensors: 1
@@ -2122,7 +2122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxJointSpring: 5000
-  jointDampen: 200
+  jointDampen: 400
   maxJointForceLimit: 1000
   bodyPartsList: []
 --- !u!114 &4845971001715176660

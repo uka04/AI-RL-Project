@@ -27,6 +27,19 @@ namespace Unity.MLAgentsExamples
             if (col.transform.CompareTag(k_Ground))
             {
                 touchingGround = true;
+
+                if (agentDoneOnGroundContact)
+                {
+                    var environment =
+                        GetComponentInParent<PredatorPreyEnvironment>();
+
+                    if (environment != null)
+                    {
+                        environment.RequestGroundContact(agent);
+                        return;
+                    }
+                }
+
                 if (penalizeGroundContact)
                 {
                     agent.SetReward(groundContactPenalty);
