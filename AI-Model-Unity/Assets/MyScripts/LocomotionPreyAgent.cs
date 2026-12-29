@@ -56,6 +56,7 @@ public class LocomotionPreyAgent : Agent
     //The indicator graphic gameobject that points towards the target
     DirectionIndicator m_DirectionIndicator;
     JointDriveController m_JdController;
+    private DistanceSensor m_DistanceSensor;
 
     [Header("Foot Grounded Visualization")]
     [Space(10)]
@@ -74,6 +75,7 @@ public class LocomotionPreyAgent : Agent
         m_DirectionIndicator = GetComponentInChildren<DirectionIndicator>();
         m_JdController = GetComponent<JointDriveController>();
         m_GoalVisualizer = GetComponent<MovementGoalVisualizer>();
+        m_DistanceSensor = GetComponent<DistanceSensor>();
 
         //Setup each body part
         m_JdController.SetupBodyPart(body);
@@ -219,6 +221,14 @@ public class LocomotionPreyAgent : Agent
         foreach (var bodyPart in m_JdController.bodyPartsList)
         {
             CollectObservationBodyPart(bodyPart, sensor);
+        }
+
+        // 주변 환경 거리 관측
+        float[] distances = m_DistanceSensor.Scan();
+
+        for (int i = 0; i < distances.Length; i++)
+        {
+            sensor.AddObservation(distances[i]);
         }
     }
 

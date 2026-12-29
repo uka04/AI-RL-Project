@@ -20,22 +20,28 @@ public static class LocomotionReward
         return totalVelocity / totalMass;
     }
 
+    // 이동 보상 계산 함수
     public static float CalculateVelocityReward(
-        Vector3 actualVelocity,
-        Vector3 targetVelocity,
-        float tolerance)
+    Vector3 actualVelocity,
+    Vector3 targetVelocity,
+    float tolerance)
     {
-        // 수평 이동만 평가
+        // 수평 이동 속도만 평가
         actualVelocity.y = 0f;
         targetVelocity.y = 0f;
 
+        // 목표 속도와 실제 속도의 오차 제곱
         float errorSquared =
             (targetVelocity - actualVelocity).sqrMagnitude;
 
+        // 0으로 나누는 상황 방지
         tolerance = Mathf.Max(tolerance, 0.0001f);
 
-        return Mathf.Exp(
-            -errorSquared / (tolerance * tolerance)
-        );
+        // 정규화된 속도 오차
+        float normalizedErrorSquared =
+            errorSquared / (tolerance * tolerance);
+
+        // 역수 기반 이동 보상
+        return 1f / (1f + normalizedErrorSquared);
     }
 }

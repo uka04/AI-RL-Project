@@ -504,68 +504,6 @@ MonoBehaviour:
   penalizeGroundContact: 0
   groundContactPenalty: -1
   touchingGround: 0
---- !u!1 &2842470218867596948
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6484430725761460790}
-  - component: {fileID: 4082813740814988061}
-  m_Layer: 6
-  m_Name: RaySensor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6484430725761460790
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2842470218867596948}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4845971001588102148}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4082813740814988061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2842470218867596948}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bb6b867a41448888c1cd4f99643ad71, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Sensors.RayPerceptionSensorComponent3D
-  m_SensorName: RayPerceptionSensor
-  m_DetectableTags:
-  - Wall
-  - Predator
-  m_RaysPerDirection: 6
-  m_MaxRayDegrees: 180
-  m_SphereCastRadius: 0
-  m_RayLength: 20
-  m_RayLayerMask:
-    serializedVersion: 2
-    m_Bits: 4294967176
-  m_ObservationStacks: 1
-  m_AlternatingRayOrder: 1
-  m_UseBatchedRaycasts: 0
-  rayHitColor: {r: 1, g: 0, b: 0, a: 1}
-  rayMissColor: {r: 1, g: 1, b: 1, a: 1}
-  m_StartVerticalOffset: 0
-  m_EndVerticalOffset: 0
 --- !u!1 &4845971000227404789
 GameObject:
   m_ObjectHideFlags: 0
@@ -1968,7 +1906,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6484430725761460790}
   - {fileID: 4845971001114446568}
   - {fileID: 4845971001730692037}
   - {fileID: 4845971000262255015}
@@ -2113,10 +2050,10 @@ GameObject:
   - component: {fileID: 4845971001715176651}
   - component: {fileID: 4845971001715176648}
   - component: {fileID: 4845971001715176662}
-  - component: {fileID: 4845971001715176660}
   - component: {fileID: 5095863700680193760}
   - component: {fileID: 6829777765202707125}
   - component: {fileID: 2910207944740071636}
+  - component: {fileID: 4730019991441973777}
   m_Layer: 6
   m_Name: LocomotionPrey
   m_TagString: Untagged
@@ -2154,7 +2091,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_BrainParameters:
-    VectorObservationSize: 68
+    VectorObservationSize: 92
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 18
@@ -2165,7 +2102,7 @@ MonoBehaviour:
     hasUpgradedBrainParametersWithActionSpec: 1
   m_Model: {fileID: 0}
   m_InferenceDevice: 2
-  m_BehaviorType: 1
+  m_BehaviorType: 0
   m_BehaviorName: EscapePrey
   TeamId: 0
   m_UseChildSensors: 1
@@ -2188,19 +2125,6 @@ MonoBehaviour:
   jointDampen: 200
   maxJointForceLimit: 1000
   bodyPartsList: []
---- !u!114 &4845971001715176660
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4845971001715176661}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a6da8f78a394c6ab027688eab81e04d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  debugCommandLineOverride: 
 --- !u!114 &5095863700680193760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2233,6 +2157,8 @@ MonoBehaviour:
   foot3: {fileID: 0}
   groundedMaterial: {fileID: 0}
   unGroundedMaterial: {fileID: 0}
+  m_ActualVelocity: {x: 0, y: 0, z: 0}
+  m_VelocityReward: 0
 --- !u!114 &6829777765202707125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2255,15 +2181,37 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4845971001715176661}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d1468ae3bce81a4db81957bf2644468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementGoalVisualizer
-  showGoal: 1
+  showGoal: 0
   goalColor: {r: 0, g: 1, b: 0, a: 1}
   arrowScale: 1
   heightOffset: 0.5
+--- !u!114 &4730019991441973777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4845971001715176661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d48b5cc7ee997148bea9331099d3139, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DistanceSensor
+  rayCount: 24
+  maxDistance: 20
+  heightOffset: 0
+  orientationReference: {fileID: 2270141184585723026}
+  selfRoot: {fileID: 4845971001715176651}
+  showRays: 0
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  missColor: {r: 0, g: 1, b: 0, a: 1}
+  distances: []
+  hitBufferSize: 32
 --- !u!1 &4845971001730692034
 GameObject:
   m_ObjectHideFlags: 0
