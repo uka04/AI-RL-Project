@@ -77,6 +77,12 @@ public class LocomotionEnvironment : MonoBehaviour
     [Min(0f)]
     public float maxTargetSpeed = 5f;
 
+    [Header("Dynamic Goal Settings")]
+    public bool useDynamicGoal = true;  // 동적 목표 변경 기능 활성화 여부
+
+    [Min(0.1f)] public float minGoalDuration = 3f;  // 목표 유지 최소 시간
+    [Min(0.1f)] public float maxGoalDuration = 8f;  // 목표 유지 최대 시간
+
     public Vector3 GetRandomTargetVelocity()
     {
         float angle = Random.Range(0f, 360f); // 무작위 이동 방향 생성
@@ -91,6 +97,14 @@ public class LocomotionEnvironment : MonoBehaviour
         );
 
         return direction * speed;    // 최종 목표 이동 벡터 반환
+    }
+
+    public float GetRandomGoalDuration()
+    {
+        float minDuration = Mathf.Max(0.1f, minGoalDuration);
+        float maxDuration = Mathf.Max(minDuration, maxGoalDuration);
+
+        return Random.Range(minDuration, maxDuration);  // 무작위 목표 유지 시간 반환
     }
 
     [Header("Reward Settings")]

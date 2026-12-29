@@ -2100,10 +2100,10 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 0}
+  m_Model: {fileID: 5022602860645237092, guid: 1708a467b58cce941b4fadd52d25f299, type: 3}
   m_InferenceDevice: 2
-  m_BehaviorType: 0
-  m_BehaviorName: EscapePrey
+  m_BehaviorType: 2
+  m_BehaviorName: LocomotionPrey
   TeamId: 0
   m_UseChildSensors: 1
   m_UseChildActuators: 1
@@ -2122,7 +2122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxJointSpring: 5000
-  jointDampen: 200
+  jointDampen: 300
   maxJointForceLimit: 1000
   bodyPartsList: []
 --- !u!114 &5095863700680193760
@@ -2140,9 +2140,7 @@ MonoBehaviour:
   agentParameters:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
-  MaxStep: 0
-  m_TargetWalkingSpeed: 5
-  m_TargetVelocity: {x: 0, y: 0, z: 0}
+  MaxStep: 5000
   body: {fileID: 4845971001588102148}
   leg0: {fileID: 4845971001327157979}
   leg1: {fileID: 4845971001325249078}
@@ -2150,13 +2148,8 @@ MonoBehaviour:
   leg3: {fileID: 4845971000943818107}
   leg4: {fileID: 2651717496826309919}
   leg5: {fileID: 6074612363621995996}
-  useFootGroundedVisualization: 0
-  foot0: {fileID: 0}
-  foot1: {fileID: 0}
-  foot2: {fileID: 0}
-  foot3: {fileID: 0}
-  groundedMaterial: {fileID: 0}
-  unGroundedMaterial: {fileID: 0}
+  m_TargetVelocity: {x: 0, y: 0, z: 0}
+  m_GoalTimeRemaining: 0
   m_ActualVelocity: {x: 0, y: 0, z: 0}
   m_VelocityReward: 0
 --- !u!114 &6829777765202707125
@@ -2181,12 +2174,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4845971001715176661}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d1468ae3bce81a4db81957bf2644468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementGoalVisualizer
-  showGoal: 0
+  showGoal: 1
   goalColor: {r: 0, g: 1, b: 0, a: 1}
   arrowScale: 1
   heightOffset: 0.5

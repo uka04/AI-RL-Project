@@ -1,0 +1,390 @@
+
+using UnityEngine;
+using Unity.MLAgents;
+using Unity.MLAgents.Actuators;
+using Unity.MLAgentsExamples;
+using Unity.MLAgents.Sensors;
+
+[RequireComponent(typeof(JointDriveController))]
+public class LocomotionPreyAgent : Agent
+{
+    // ==============================
+    // Components
+    // ==============================
+
+    private LocomotionEnvironment m_Environment;
+    private JointDriveController m_JdController;
+    private OrientationCubeController m_OrientationCube;
+    private MovementGoalVisualizer m_GoalVisualizer;
+    private DistanceSensor m_DistanceSensor;
+
+    private Rigidbody[] m_BodyRigidbodies;
+
+    // ==============================
+    // Body Parts
+    // ==============================
+
+    [Header("Body Parts")]
+    public Transform body;
+    public Transform leg0;
+    public Transform leg1;
+    public Transform leg2;
+    public Transform leg3;
+    public Transform leg4;
+    public Transform leg5;
+
+    // ==============================
+    // Movement Goal
+    // ==============================
+
+    [Header("Movement Goal")]
+    [SerializeField] private Vector3 m_TargetVelocity;
+    [SerializeField] private float m_GoalTimeRemaining;
+
+    // ==============================
+    // Reward Debug
+    // ==============================
+
+    [Header("Reward Debug")]
+    [SerializeField] private Vector3 m_ActualVelocity;
+    [SerializeField] private float m_VelocityReward;
+
+    // ==============================
+    // Initialization
+    // ==============================
+
+    public override void Initialize()
+    {
+        m_Environment =
+            GetComponentInParent<LocomotionEnvironment>();
+
+        m_JdController =
+            GetComponent<JointDriveController>();
+
+        m_OrientationCube =
+            GetComponentInChildren<OrientationCubeController>();
+
+        m_GoalVisualizer =
+            GetComponent<MovementGoalVisualizer>();
+
+        m_DistanceSensor =
+            GetComponent<DistanceSensor>();
+
+        // 신체 및 관절 등록
+        m_JdController.SetupBodyPart(body);
+        m_JdController.SetupBodyPart(leg0);
+        m_JdController.SetupBodyPart(leg1);
+        m_JdController.SetupBodyPart(leg2);
+        m_JdController.SetupBodyPart(leg3);
+        m_JdController.SetupBodyPart(leg4);
+        m_JdController.SetupBodyPart(leg5);
+
+        m_Environment.ConfigureAgent(this);
+
+        // Rigidbody 참조 저장
+        m_BodyRigidbodies =
+            new Rigidbody[m_JdController.bodyPartsList.Count];
+
+        for (int i = 0; i < m_BodyRigidbodies.Length; i++)
+        {
+            m_BodyRigidbodies[i] =
+                m_JdController.bodyPartsList[i].rb;
+        }
+    }
+
+    public override void OnEpisodeBegin()
+    {
+        // 기본 신체 자세 복원
+        foreach (var bodyPart in m_JdController.bodyPartsDict.Values)
+        {
+            bodyPart.Reset(bodyPart);
+        }
+
+        // 관절 구동 상태 초기화
+        LocomotionBodyReset.ResetJointDrives(m_JdController);
+
+        Physics.SyncTransforms();
+
+        // 시작 위치 및 방향 생성
+        Vector3 spawnPosition =
+            m_Environment.GetSpawnPosition();
+
+        Quaternion spawnRotation =
+            m_Environment.GetSpawnRotation();
+
+        // 전체 신체 이동 및 회전
+        LocomotionBodyReset.ResetPose(
+            m_JdController.bodyPartsDict[body].rb,
+            m_BodyRigidbodies,
+            spawnPosition,
+            spawnRotation
+        );
+
+        // 초기 관절 자세 랜덤화
+        if (m_Environment.randomizeJointPose)
+        {
+            LocomotionBodyReset.RandomizeJointPose(
+                m_JdController,
+                m_Environment.jointRandomAngle
+            );
+        }
+
+        Physics.SyncTransforms();
+
+        GenerateNewMovementGoal();
+
+        UpdateOrientationObjects();
+    }
+
+    // ==============================
+    // Observations
+    // ==============================
+
+    public override void CollectObservations(VectorSensor sensor)
+    {
+        var cubeTransform = m_OrientationCube.transform;
+        var bodyRb = m_JdController.bodyPartsDict[body].rb;
+
+        // 목표 이동 속도
+        Vector3 localTargetVelocity =
+            cubeTransform.InverseTransformDirection(
+                m_TargetVelocity
+            );
+
+        sensor.AddObservation(
+            localTargetVelocity /
+            Mathf.Max(m_Environment.maxTargetSpeed, 0.0001f)
+        );
+
+        // 몸체 각속도
+        sensor.AddObservation(
+            cubeTransform.InverseTransformDirection(
+                bodyRb.angularVelocity
+            ) / 50f
+        );
+
+        // 몸체 기울기
+        sensor.AddObservation(
+            cubeTransform.InverseTransformDirection(body.up)
+        );
+
+        // 지면까지의 거리
+        RaycastHit hit;
+        float maxRaycastDist = 10f;
+
+        if (Physics.Raycast(
+            body.position,
+            Vector3.down,
+            out hit,
+            maxRaycastDist))
+        {
+            sensor.AddObservation(
+                hit.distance / maxRaycastDist
+            );
+        }
+        else
+        {
+            sensor.AddObservation(1f);
+        }
+
+        // 신체 및 관절 상태
+        foreach (var bodyPart in m_JdController.bodyPartsList)
+        {
+            CollectObservationBodyPart(bodyPart, sensor);
+        }
+
+        // 주변 환경 거리
+        float[] distances = m_DistanceSensor.Scan();
+
+        for (int i = 0; i < distances.Length; i++)
+        {
+            sensor.AddObservation(distances[i]);
+        }
+
+        // 실제 질량 중심 이동 속도
+        Vector3 actualVelocity =
+            LocomotionReward.GetCenterOfMassVelocity(
+                m_BodyRigidbodies
+            );
+
+        sensor.AddObservation(
+            cubeTransform.InverseTransformDirection(
+                actualVelocity
+            )
+        );
+    }
+
+    public void CollectObservationBodyPart(
+        BodyPart bp,
+        VectorSensor sensor)
+    {
+        // 지면 접촉 여부
+        sensor.AddObservation(bp.groundContact.touchingGround);
+
+        if (bp.rb.transform != body)
+        {
+            // 관절 구동력
+            sensor.AddObservation(
+                bp.currentStrength /
+                m_JdController.maxJointForceLimit
+            );
+
+            // 몸체 기준 상대 회전
+            Quaternion relativeRotation =
+                Quaternion.Inverse(body.rotation) *
+                bp.rb.rotation;
+
+            sensor.AddObservation(relativeRotation);
+
+            // 몸체 기준 상대 각속도
+            Vector3 relativeAngularVelocity =
+                bp.rb.angularVelocity -
+                m_JdController.bodyPartsDict[body].rb.angularVelocity;
+
+            sensor.AddObservation(
+                body.InverseTransformDirection(
+                    relativeAngularVelocity
+                ) / 50f
+            );
+        }
+    }
+
+    // ==============================
+    // Actions
+    // ==============================
+
+    public override void OnActionReceived(ActionBuffers actionBuffers)
+    {
+        var bpDict = m_JdController.bodyPartsDict;
+        var continuousActions = actionBuffers.ContinuousActions;
+
+        int i = -1;
+
+        // 다리 6개의 목표 회전
+        bpDict[leg0].SetJointTargetRotation(
+            continuousActions[++i], continuousActions[++i], 0);
+
+        bpDict[leg1].SetJointTargetRotation(
+            continuousActions[++i], continuousActions[++i], 0);
+
+        bpDict[leg2].SetJointTargetRotation(
+            continuousActions[++i], continuousActions[++i], 0);
+
+        bpDict[leg3].SetJointTargetRotation(
+            continuousActions[++i], continuousActions[++i], 0);
+
+        bpDict[leg4].SetJointTargetRotation(
+            continuousActions[++i], continuousActions[++i], 0);
+
+        bpDict[leg5].SetJointTargetRotation(
+            continuousActions[++i], continuousActions[++i], 0);
+
+        // 다리 6개의 관절 구동력
+        bpDict[leg0].SetJointStrength(continuousActions[++i]);
+        bpDict[leg1].SetJointStrength(continuousActions[++i]);
+        bpDict[leg2].SetJointStrength(continuousActions[++i]);
+        bpDict[leg3].SetJointStrength(continuousActions[++i]);
+        bpDict[leg4].SetJointStrength(continuousActions[++i]);
+        bpDict[leg5].SetJointStrength(continuousActions[++i]);
+    }
+
+    // ==============================
+    // Movement Goal
+    // ==============================
+
+    private void GenerateNewMovementGoal()
+    {
+        m_TargetVelocity =
+            m_Environment.GetRandomTargetVelocity();
+
+        m_GoalTimeRemaining =
+            m_Environment.GetRandomGoalDuration();
+    }
+
+    private void UpdateMovementGoal()
+    {
+        if (!m_Environment.useDynamicGoal)
+            return;
+
+        m_GoalTimeRemaining -= Time.fixedDeltaTime;
+
+        if (m_GoalTimeRemaining <= 0f)
+        {
+            GenerateNewMovementGoal();
+        }
+    }
+
+    // ==============================
+    // Physics & Reward
+    // ==============================
+
+    void FixedUpdate()
+    {
+        // 추락 감지
+        if (m_Environment.IsFall(body.position))
+        {
+            EndEpisode();
+            return;
+        }
+
+        UpdateOrientationObjects();
+
+        // 질량 중심 이동 속도
+        m_ActualVelocity =
+            LocomotionReward.GetCenterOfMassVelocity(
+                m_BodyRigidbodies
+            );
+
+        // 목표 속도 추종 보상
+        m_VelocityReward =
+            LocomotionReward.CalculateVelocityReward(
+                m_ActualVelocity,
+                m_TargetVelocity,
+                m_Environment.velocityTolerance
+            );
+
+        // 시뮬레이션 시간에 비례한 보상 지급
+        AddReward(
+            m_VelocityReward *
+            m_Environment.movementRewardScale *
+            Time.fixedDeltaTime
+        );
+
+        UpdateMovementGoal();
+    }
+
+    // ==============================
+    // Orientation
+    // ==============================
+
+    void UpdateOrientationObjects()
+    {
+        Vector3 forwardDirection = body.forward;
+        forwardDirection.y = 0f;
+
+        Quaternion lookRotation =
+            forwardDirection.sqrMagnitude > 0.0001f
+            ? Quaternion.LookRotation(forwardDirection)
+            : m_OrientationCube.transform.rotation;
+
+        m_OrientationCube.transform.SetPositionAndRotation(
+            body.position,
+            lookRotation
+        );
+    }
+
+    // ==============================
+    // Visualization
+    // ==============================
+
+    void Update()
+    {
+        if (m_GoalVisualizer != null)
+        {
+            m_GoalVisualizer.DrawGoal(
+                body.position,
+                m_TargetVelocity
+            );
+        }
+    }
+}

@@ -212,11 +212,14 @@ MonoBehaviour:
   spawnRange: {x: 10, y: 10}
   randomizeJointPose: 1
   jointRandomAngle: 5
-  maxEpisodeSteps: 300
+  maxEpisodeSteps: 3000
   endOnFall: 1
   fallHeight: -5
   minTargetSpeed: 0.5
   maxTargetSpeed: 5
+  useDynamicGoal: 1
+  minGoalDuration: 6
+  maxGoalDuration: 12
   velocityTolerance: 2
   movementRewardScale: 1
   fallPenalty: 1
@@ -365,10 +368,6 @@ PrefabInstance:
     - target: {fileID: 4845971001715176661, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
       propertyPath: m_Name
       value: LocomotionPrey
-      objectReference: {fileID: 0}
-    - target: {fileID: 5095863700680193760, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
-      propertyPath: MaxStep
-      value: 5000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

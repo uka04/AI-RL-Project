@@ -246,8 +246,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrainingEnvironmentSpawner
   environmentPrefab: {fileID: 8599799316343306992, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
-  rows: 3
-  columns: 3
+  rows: 1
+  columns: 1
   spacing: 140
 --- !u!1 &1392866527
 GameObject:
@@ -481,6 +481,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4436154585312281583, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
+      propertyPath: useDynamicGoal
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4436154585312281583, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
+      propertyPath: maxEpisodeSteps
+      value: 300
+      objectReference: {fileID: 0}
     - target: {fileID: 7904250629022030562, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -527,7 +535,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8599799316343306992, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
