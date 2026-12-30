@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1999260129047544}
   - component: {fileID: 1026392852123669675}
   - component: {fileID: 6825662299972052590}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg5
   m_TagString: agent
   m_Icon: {fileID: 0}
@@ -218,7 +218,7 @@ GameObject:
   - component: {fileID: 1962542454127058441}
   - component: {fileID: 8496548233400874489}
   - component: {fileID: 9069950019080506200}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg4Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -310,7 +310,7 @@ GameObject:
   - component: {fileID: 7894540993382891087}
   - component: {fileID: 4404221503041357698}
   - component: {fileID: 5560169830127096876}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg4
   m_TagString: agent
   m_Icon: {fileID: 0}
@@ -515,7 +515,7 @@ GameObject:
   - component: {fileID: 4845971000227404788}
   - component: {fileID: 4845971000227404790}
   - component: {fileID: 4845971000227404791}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg1Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -605,7 +605,7 @@ GameObject:
   - component: {fileID: 4845971000262255015}
   - component: {fileID: 4845971000262254937}
   - component: {fileID: 4845971000262255014}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: mouth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -697,7 +697,7 @@ GameObject:
   - component: {fileID: 4845971000566026488}
   - component: {fileID: 4845971000566026490}
   - component: {fileID: 4845971000566026491}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg2
   m_TagString: agent
   m_Icon: {fileID: 0}
@@ -902,7 +902,7 @@ GameObject:
   - component: {fileID: 4845971000697267361}
   - component: {fileID: 4845971000697267363}
   - component: {fileID: 4845971000697267360}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg3Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -992,7 +992,7 @@ GameObject:
   - component: {fileID: 4845971000732648382}
   - component: {fileID: 4845971000732648368}
   - component: {fileID: 4845971000732648369}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg2Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1084,7 +1084,7 @@ GameObject:
   - component: {fileID: 4845971000943818053}
   - component: {fileID: 4845971000943818055}
   - component: {fileID: 4845971000943818052}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg3
   m_TagString: agent
   m_Icon: {fileID: 0}
@@ -1289,7 +1289,7 @@ GameObject:
   - component: {fileID: 4845971001114446568}
   - component: {fileID: 4845971001114446570}
   - component: {fileID: 4845971001114446571}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: eye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1379,7 +1379,7 @@ GameObject:
   - component: {fileID: 4845971001160200565}
   - component: {fileID: 4845971001160200567}
   - component: {fileID: 4845971001160200564}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg0Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1471,7 +1471,7 @@ GameObject:
   - component: {fileID: 4845971001325249072}
   - component: {fileID: 4845971001325249074}
   - component: {fileID: 4845971001325249075}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg1
   m_TagString: agent
   m_Icon: {fileID: 0}
@@ -1678,7 +1678,7 @@ GameObject:
   - component: {fileID: 4845971001327158053}
   - component: {fileID: 4845971001327158055}
   - component: {fileID: 4845971001327158052}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg0
   m_TagString: agent
   m_Icon: {fileID: 0}
@@ -1886,7 +1886,7 @@ GameObject:
   - component: {fileID: 4845971001588102147}
   - component: {fileID: 4845971001588102145}
   - component: {fileID: 4845971001588102144}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: Body
   m_TagString: agent
   m_Icon: {fileID: 0}
@@ -2054,7 +2054,7 @@ GameObject:
   - component: {fileID: 6829777765202707125}
   - component: {fileID: 2910207944740071636}
   - component: {fileID: 4730019991441973777}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: LocomotionPrey
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2100,7 +2100,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: 1708a467b58cce941b4fadd52d25f299, type: 3}
+  m_Model: {fileID: 5022602860645237092, guid: 175bebca1a3cbb54e9492df9e2045adf, type: 3}
   m_InferenceDevice: 2
   m_BehaviorType: 2
   m_BehaviorName: LocomotionPrey
@@ -2150,6 +2150,7 @@ MonoBehaviour:
   leg5: {fileID: 6074612363621995996}
   m_TargetVelocity: {x: 0, y: 0, z: 0}
   m_GoalTimeRemaining: 0
+  m_IsStopGoal: 0
   m_ActualVelocity: {x: 0, y: 0, z: 0}
   m_VelocityReward: 0
 --- !u!114 &6829777765202707125
@@ -2216,7 +2217,7 @@ GameObject:
   - component: {fileID: 4845971001730692037}
   - component: {fileID: 4845971001730692039}
   - component: {fileID: 4845971001730692036}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: eye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2306,7 +2307,7 @@ GameObject:
   - component: {fileID: 427542860092020338}
   - component: {fileID: 6022865560135163344}
   - component: {fileID: 8298334528079833816}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: leg5Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2395,7 +2396,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2591864625898824423, guid: 72f745913c5a34df5aaadd5c1f0024cb, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 2591864627249999504, guid: 72f745913c5a34df5aaadd5c1f0024cb, type: 3}
       propertyPath: m_RootOrder
@@ -2447,19 +2448,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2591864627249999519, guid: 72f745913c5a34df5aaadd5c1f0024cb, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 2591864627374185740, guid: 72f745913c5a34df5aaadd5c1f0024cb, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 3258603775602446353, guid: 72f745913c5a34df5aaadd5c1f0024cb, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 3259145720179606813, guid: 72f745913c5a34df5aaadd5c1f0024cb, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

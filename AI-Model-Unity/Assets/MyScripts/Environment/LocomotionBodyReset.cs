@@ -156,4 +156,111 @@ public static class LocomotionBodyReset
             rb.angularVelocity = Vector3.zero;
         }
     }
+
+    public static void CorrectSpawnHeight(
+    Rigidbody[] bodyParts,
+    Collider[] bodyColliders,
+    float groundHeight,
+    float clearance)
+    {
+        float lowestPoint = float.PositiveInfinity;
+
+        // 전체 신체의 가장 낮은 지점 탐색
+        foreach (Collider col in bodyColliders)
+        {
+            if (col == null ||
+                !col.enabled ||
+                !col.gameObject.activeInHierarchy ||
+                col.isTrigger)
+            {
+                continue;
+            }
+
+            lowestPoint = Mathf.Min(
+                lowestPoint,
+                col.bounds.min.y
+            );
+        }
+
+        // 유효한 Collider가 없는 경우
+        if (float.IsPositiveInfinity(lowestPoint))
+            return;
+
+        // 필요한 높이 보정량 계산
+        float heightOffset = Mathf.Max(
+            0f,
+            groundHeight + clearance - lowestPoint
+        );
+
+        if (heightOffset <= 0f)
+            return;
+
+        Vector3 offset = Vector3.up * heightOffset;
+
+        // 전체 신체를 동일한 거리만큼 이동
+        foreach (Rigidbody rb in bodyParts)
+        {
+            rb.position += offset;
+        }
+    }
+
+    // 실제 지형에 따른 높이 보정
+    public static void CorrectSpawnHeightOnTerrain(
+    Rigidbody[] bodyParts,
+    Collider[] bodyColliders,
+    LocomotionEnvironment environment,
+    float clearance)
+    {
+        float requiredOffset = 0f;
+
+        foreach (Collider col in bodyColliders)
+        {
+            if (col == null ||
+                !col.enabled ||
+                !col.gameObject.activeInHierarchy ||
+                col.isTrigger)
+                continue;
+
+            Bounds bounds = col.bounds;
+
+            // Collider의 수평 범위를 3 x 3으로 검사
+            for (int x = 0; x < 3; x++)
+            {
+                for (int z = 0; z < 3; z++)
+                {
+                    Vector3 samplePosition = new Vector3(
+                        Mathf.Lerp(
+                            bounds.min.x,
+                            bounds.max.x,
+                            x * 0.5f),
+                        bounds.center.y,
+                        Mathf.Lerp(
+                            bounds.min.z,
+                            bounds.max.z,
+                            z * 0.5f)
+                    );
+
+                    if (environment.TryGetGroundHeight(
+                        samplePosition, out float groundHeight))
+                    {
+                        float offset =
+                            groundHeight + clearance - bounds.min.y;
+
+                        requiredOffset = Mathf.Max(
+                            requiredOffset, offset);
+                    }
+                }
+            }
+        }
+
+        if (requiredOffset <= 0f)
+            return;
+
+        Vector3 positionOffset = Vector3.up * requiredOffset;
+
+        foreach (Rigidbody rb in bodyParts)
+        {
+            rb.position += positionOffset;
+        }
+    }
 }

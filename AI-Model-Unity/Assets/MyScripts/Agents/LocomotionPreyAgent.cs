@@ -19,6 +19,7 @@ public class LocomotionPreyAgent : Agent
     private DistanceSensor m_DistanceSensor;
 
     private Rigidbody[] m_BodyRigidbodies;
+    private Collider[] m_BodyColliders;
 
     // ==============================
     // Body Parts
@@ -38,8 +39,9 @@ public class LocomotionPreyAgent : Agent
     // ==============================
 
     [Header("Movement Goal")]
-    [SerializeField] private Vector3 m_TargetVelocity;
-    [SerializeField] private float m_GoalTimeRemaining;
+    [SerializeField] private Vector3 m_TargetVelocity;  // 현재 목표 이동 벡터
+    [SerializeField] private float m_GoalTimeRemaining; // 현재 목표 남은 유지 시간
+    [SerializeField] private bool m_IsStopGoal;         // 현재 명령이 정지 명령인지 여부
 
     // ==============================
     // Reward Debug
@@ -90,6 +92,9 @@ public class LocomotionPreyAgent : Agent
             m_BodyRigidbodies[i] =
                 m_JdController.bodyPartsList[i].rb;
         }
+
+        // 신체 Collider 배열 저장
+        m_BodyColliders = GetComponentsInChildren<Collider>();
     }
 
     public override void OnEpisodeBegin()
@@ -131,7 +136,20 @@ public class LocomotionPreyAgent : Agent
 
         Physics.SyncTransforms();
 
-        GenerateNewMovementGoal();
+        // 초기 생성 높이 보정
+        if (m_Environment.useSpawnHeightCorrection)
+        {
+            LocomotionBodyReset.CorrectSpawnHeightOnTerrain(
+                m_BodyRigidbodies,
+                m_BodyColliders,
+                m_Environment,
+                m_Environment.spawnGroundClearance
+            );
+
+            Physics.SyncTransforms();
+        }
+
+        GenerateNewMovementGoal(forceMovement: true);
 
         UpdateOrientationObjects();
     }
@@ -292,26 +310,58 @@ public class LocomotionPreyAgent : Agent
     // Movement Goal
     // ==============================
 
-    private void GenerateNewMovementGoal()
+    private void GenerateNewMovementGoal(bool forceMovement = false)
     {
-        m_TargetVelocity =
-            m_Environment.GetRandomTargetVelocity();
+        // 정지 명령 생성 여부 결정
+        bool shouldStop =
+            !forceMovement &&       // 강제 이동 명령 아님
+            m_Environment.useDynamicGoal && // 동적 목표 변경 기능 활성화
+            m_Environment.useStopGoal &&    // 정지 학습기능 활성화
+            !m_IsStopGoal &&                // 이전 명령이 정지 명령이 아님
+            Random.value < m_Environment.stopGoalProbability;   // 설정된 확률 만족
 
-        m_GoalTimeRemaining =
-            m_Environment.GetRandomGoalDuration();
+        if (shouldStop)
+        {
+            // 정지 명령
+            m_IsStopGoal = true;
+
+            m_TargetVelocity = Vector3.zero;
+
+            m_GoalTimeRemaining =
+                m_Environment.GetRandomStopDuration();
+        }
+        else
+        {
+            // 이동 또는 재출발 명령
+            m_IsStopGoal = false;
+
+            // 새 이동 목표를 생성할 때 경계 고려
+            m_TargetVelocity = m_Environment.GetSafeTargetVelocity(body.position);
+
+            m_GoalTimeRemaining =
+                m_Environment.GetRandomGoalDuration();
+        }
     }
 
     private void UpdateMovementGoal()
     {
+        // 경계 방향 이동 목표 보정
+        if (!m_IsStopGoal &&
+            m_Environment.ShouldCorrectBoundaryGoal(
+                body.position, m_TargetVelocity))
+        {
+            GenerateNewMovementGoal(forceMovement: true);
+            return;
+        }
+
+        // 기존 동적 목표 갱신
         if (!m_Environment.useDynamicGoal)
             return;
 
         m_GoalTimeRemaining -= Time.fixedDeltaTime;
 
         if (m_GoalTimeRemaining <= 0f)
-        {
             GenerateNewMovementGoal();
-        }
     }
 
     // ==============================
@@ -349,6 +399,17 @@ public class LocomotionPreyAgent : Agent
             m_Environment.movementRewardScale *
             Time.fixedDeltaTime
         );
+
+        // body 접촉 페널티
+        if (m_Environment.useBodyContactPenalty &&
+            m_JdController.bodyPartsDict[body]
+            .groundContact.touchingGround)
+        {
+            AddReward(
+                -m_Environment.bodyContactPenaltyPerSecond *
+                Time.fixedDeltaTime
+            );
+        }
 
         UpdateMovementGoal();
     }
