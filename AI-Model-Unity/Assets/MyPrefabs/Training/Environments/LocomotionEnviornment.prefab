@@ -134,6 +134,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7402930321595705741}
+  - component: {fileID: 732548477106598119}
   m_Layer: 0
   m_Name: Terrains
   m_TagString: Untagged
@@ -157,6 +158,28 @@ Transform:
   - {fileID: 5152500236724416165}
   m_Father: {fileID: 7904250629022030562}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &732548477106598119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5987691572519660748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8da949a9a9f416f4b926ccab0b713c0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainRandomizer
+  slopeTerrains:
+  - {fileID: 7240748846708903871}
+  randomizeShape: 0
+  widthRange: {x: 15, y: 15}
+  slopeLengthRange: {x: 10, y: 20}
+  slopeAngleRange: {x: 5, y: 15}
+  randomizePosition: 0
+  positionRange: {x: 15, y: 15}
+  randomizeRotation: 0
+  rotationRange: {x: 0, y: 360}
 --- !u!1 &8599799316343306992
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,25 +230,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90d4bd119279cfa4c87d8fc848af2934, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocomotionEnvironment
+  terrainRandomizer: {fileID: 732548477106598119}
+  randomizeTerrainOnEpisodeBegin: 0
   agentSpawnPoint: {fileID: 5354837147021533005}
   randomizePosition: 1
   randomizeRotation: 1
-  spawnRange: {x: 25, y: 25}
+  spawnRange: {x: 15, y: 25}
   randomizeBodyPose: 0
-  tiltedPoseProbability: 1
+  tiltedPoseProbability: 0
   invertedPoseProbability: 0
-  minTiltAngle: 30
-  maxTiltAngle: 60
-  minInvertedAngle: 180
-  maxInvertedAngle: 180
+  minTiltAngle: 0
+  maxTiltAngle: 0
+  minInvertedAngle: 0
+  maxInvertedAngle: 0
   useSpawnHeightCorrection: 1
   groundCollider: {fileID: 7089600463856501666}
   spawnGroundClearance: 0.05
   randomizeJointPose: 1
   jointRandomAngle: 5
-  maxEpisodeSteps: 250
+  maxEpisodeSteps: 3000
   endOnFall: 1
   fallHeight: -5
+  endOnOverturn: 1
+  overturnAngle: 120
+  overturnDuration: 1
+  overturnPenalty: 2
   minTargetSpeed: 0.5
   maxTargetSpeed: 5
   useDynamicGoal: 0
@@ -356,6 +385,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7365285921563709075}
     m_Modifications:
+    - target: {fileID: 2910207944740071636, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845971001715176648, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
+      propertyPath: m_Model
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845971001715176648, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
+      propertyPath: m_BehaviorType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4845971001715176648, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 125
+      objectReference: {fileID: 0}
     - target: {fileID: 4845971001715176651, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 20
@@ -407,8 +452,52 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4845971001715176661, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6435791054094751668}
   m_SourcePrefab: {fileID: 100100000, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
+--- !u!4 &2701986671439233988 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2270141184585723026, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
+  m_PrefabInstance: {fileID: 4250918587814817622}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8772470142104574851 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4845971001715176661, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
+  m_PrefabInstance: {fileID: 4250918587814817622}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6435791054094751668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8772470142104574851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49f3d47080766e74ba2d94f2c2bced31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainHeightSensor
+  orientationReference: {fileID: 2701986671439233988}
+  selfRoot: {fileID: 8772470142104574877}
+  directionCount: 8
+  nearDistance: 2
+  farDistance: 5
+  rayStartHeight: 2
+  rayLength: 10
+  heightNormalizationRange: 5
+  m_HitHeights: []
+  m_HitDetected: 
+  m_ReferenceHeight: 0
+  m_ReferenceDetected: 0
+  m_NormalizedHeights: []
+  showRays: 0
+  hitColor: {r: 0, g: 1, b: 0, a: 1}
+  missColor: {r: 1, g: 0, b: 0, a: 1}
+  higherColor: {r: 0, g: 0, b: 1, a: 1}
+  lowerColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  heightColorThreshold: 0.05
 --- !u!4 &8772470142104574877 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4845971001715176651, guid: 459406d77fd7e0e4986bdeaab04ef21c, type: 3}
@@ -422,6 +511,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7402930321595705741}
     m_Modifications:
+    - target: {fileID: 1092614930457376346, guid: 4bd9a787309eed5438202753fe84b54c, type: 3}
+      propertyPath: width
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1092614930457376346, guid: 4bd9a787309eed5438202753fe84b54c, type: 3}
+      propertyPath: slopeAngle
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1092614930457376346, guid: 4bd9a787309eed5438202753fe84b54c, type: 3}
+      propertyPath: slopeLength
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1092614930457376346, guid: 4bd9a787309eed5438202753fe84b54c, type: 3}
+      propertyPath: generateOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1644355819237452038, guid: 4bd9a787309eed5438202753fe84b54c, type: 3}
       propertyPath: m_Name
       value: SlopeTerrain
@@ -476,3 +581,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3230394168715466560, guid: 4bd9a787309eed5438202753fe84b54c, type: 3}
   m_PrefabInstance: {fileID: 7734353789357160933}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7240748846708903871 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1092614930457376346, guid: 4bd9a787309eed5438202753fe84b54c, type: 3}
+  m_PrefabInstance: {fileID: 7734353789357160933}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd30d3f2a68e47d4a81766b475022872, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlopeTerrainGenerator

@@ -5,6 +5,9 @@ using UnityEngine;
 [RequireComponent(typeof(MeshCollider))]
 public class SlopeTerrainGenerator : MonoBehaviour
 {
+    [Header("Initialization Settings")]
+    public bool generateOnAwake = true; // 스스로 지형 생성 여부
+
     [Header("Terrain Settings")]
 
     [Min(0.1f)]
@@ -20,9 +23,12 @@ public class SlopeTerrainGenerator : MonoBehaviour
 
     private void Awake()
     {
-        GenerateTerrain();
+        if (generateOnAwake)
+        {
+            GenerateTerrain();
+        }
     }
-
+   
     public void GenerateTerrain()
     {
         float angle = slopeAngle * Mathf.Deg2Rad;

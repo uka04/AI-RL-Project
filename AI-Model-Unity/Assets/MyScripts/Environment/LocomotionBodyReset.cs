@@ -96,8 +96,13 @@ public static class LocomotionBodyReset
             Rigidbody rb = bodyPart.rb;
 
             // 관절의 월드 좌표상 연결 지점
+            Vector3 scaledAnchor = Vector3.Scale(
+                joint.anchor,
+                rb.transform.lossyScale
+            );
+
             Vector3 anchorPosition =
-                rb.transform.TransformPoint(joint.anchor);
+                rb.position + rb.rotation * scaledAnchor;
 
             // 관절의 회전축
             Vector3 xAxis = joint.axis.normalized;

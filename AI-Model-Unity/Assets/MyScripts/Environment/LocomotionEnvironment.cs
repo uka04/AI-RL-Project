@@ -3,6 +3,20 @@ using Unity.MLAgents;
 
 public class LocomotionEnvironment : MonoBehaviour
 {
+    [Header("Terrain Randomization Settings")]
+    public TerrainRandomizer terrainRandomizer;
+
+    public bool randomizeTerrainOnEpisodeBegin = true;
+
+    public void ResetEnvironment()
+    {
+        if (randomizeTerrainOnEpisodeBegin &&
+            terrainRandomizer != null)
+        {
+            terrainRandomizer.RandomizeTerrainTransforms();
+        }
+    }
+
     [Header("Spawn Settings")]
     public Transform agentSpawnPoint;
 
@@ -143,6 +157,18 @@ public class LocomotionEnvironment : MonoBehaviour
     public bool endOnFall = true;
     public float fallHeight = -5f;
 
+    [Header("Overturn Settings")]
+    public bool endOnOverturn = true;   // 전복 시 Episode 종료 여부
+
+    [Range(90f, 180f)]
+    public float overturnAngle = 120f;  // 전복으로 판단할 몸체 기울기
+
+    [Min(0f)]
+    public float overturnDuration = 1f; // 전복 상태가 유지되어야 하는 시간 (초)
+
+    [Min(0f)]
+    public float overturnPenalty = 2f;  // 전복 실패 시 부여할 패널티
+
     public void ConfigureAgent(Agent agent)
     {
         agent.MaxStep = maxEpisodeSteps;
@@ -157,6 +183,23 @@ public class LocomotionEnvironment : MonoBehaviour
             transform.InverseTransformPoint(bodyPosition);
 
         return localPosition.y < fallHeight;
+    }
+
+    public bool IsOverturned(Transform body)
+    {
+        if (!endOnOverturn)
+            return false;
+
+        float threshold = Mathf.Cos(
+            overturnAngle * Mathf.Deg2Rad
+        );
+
+        float upDot = Vector3.Dot(
+            body.up,
+            Vector3.up
+        );
+
+        return upDot <= threshold;
     }
 
     [Header("Movement Goal Settings")]

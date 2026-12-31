@@ -201,16 +201,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &713074680 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8599799316343306992, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
-  m_PrefabInstance: {fileID: 1936146520}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &713074682 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7904250629022030562, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
-  m_PrefabInstance: {fileID: 1936146520}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &778805480
 GameObject:
   m_ObjectHideFlags: 0
@@ -250,14 +240,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 778805480}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de7613c3cae39af4dbc31d37b211f78c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrainingEnvironmentSpawner
-  environmentPrefab: {fileID: 713074680}
-  rows: 3
-  columns: 3
+  environmentPrefab: {fileID: 8599799316343306992, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
+  rows: 1
+  columns: 1
   spacing: 140
 --- !u!1 &1392866527
 GameObject:
@@ -365,7 +355,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec40c70d5160b47cd8deaab79e24892c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 713074682}
+  target: {fileID: 1436959781}
   smoothingTime: 0
 --- !u!114 &1392866534
 MonoBehaviour:
@@ -411,7 +401,7 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1001 &1936146520
+--- !u!1001 &1436959780
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -468,6 +458,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
+--- !u!4 &1436959781 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7904250629022030562, guid: e48e3c57dae2f924ab944b54f27dfef7, type: 3}
+  m_PrefabInstance: {fileID: 1436959780}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2095421678
 GameObject:
   m_ObjectHideFlags: 0
@@ -539,4 +534,4 @@ SceneRoots:
   - {fileID: 193531851}
   - {fileID: 2095421679}
   - {fileID: 778805481}
-  - {fileID: 1936146520}
+  - {fileID: 1436959780}

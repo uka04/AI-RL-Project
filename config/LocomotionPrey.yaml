@@ -27,6 +27,6 @@ behaviors:
 
     keep_checkpoints: 5
     checkpoint_interval: 100000
-    max_steps: 500000
+    max_steps: 2500000
     time_horizon: 128
     summary_freq: 10000

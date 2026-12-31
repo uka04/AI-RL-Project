@@ -199,13 +199,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 174893983181136836}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2666e257ea992476cae0f7f163165e71, type: 3}
+  m_Script: {fileID: 11500000, guid: fdbeaf5f7eac8e543bb4649910d2b3df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   agent: {fileID: 0}
   agentDoneOnGroundContact: 0
   penalizeGroundContact: 0
-  groundContactPenalty: -1
+  groundContactPenalty: 0
   touchingGround: 0
 --- !u!1 &1532712376290069044
 GameObject:
@@ -496,13 +496,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 2150163599492406178}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2666e257ea992476cae0f7f163165e71, type: 3}
+  m_Script: {fileID: 11500000, guid: fdbeaf5f7eac8e543bb4649910d2b3df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   agent: {fileID: 0}
   agentDoneOnGroundContact: 0
   penalizeGroundContact: 0
-  groundContactPenalty: -1
+  groundContactPenalty: 0
   touchingGround: 0
 --- !u!1 &4845971000227404789
 GameObject:
@@ -883,13 +883,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 4845971000566026489}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2666e257ea992476cae0f7f163165e71, type: 3}
+  m_Script: {fileID: 11500000, guid: fdbeaf5f7eac8e543bb4649910d2b3df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   agent: {fileID: 0}
   agentDoneOnGroundContact: 0
   penalizeGroundContact: 0
-  groundContactPenalty: -1
+  groundContactPenalty: 0
   touchingGround: 0
 --- !u!1 &4845971000697267374
 GameObject:
@@ -1270,13 +1270,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 4845971000943818050}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2666e257ea992476cae0f7f163165e71, type: 3}
+  m_Script: {fileID: 11500000, guid: fdbeaf5f7eac8e543bb4649910d2b3df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   agent: {fileID: 0}
   agentDoneOnGroundContact: 0
   penalizeGroundContact: 0
-  groundContactPenalty: -1
+  groundContactPenalty: 0
   touchingGround: 0
 --- !u!1 &4845971001114446569
 GameObject:
@@ -1657,13 +1657,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 4845971001325249073}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2666e257ea992476cae0f7f163165e71, type: 3}
+  m_Script: {fileID: 11500000, guid: fdbeaf5f7eac8e543bb4649910d2b3df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   agent: {fileID: 0}
   agentDoneOnGroundContact: 0
   penalizeGroundContact: 0
-  groundContactPenalty: -1
+  groundContactPenalty: 0
   touchingGround: 0
 --- !u!1 &4845971001327158050
 GameObject:
@@ -1864,13 +1864,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 4845971001327158050}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2666e257ea992476cae0f7f163165e71, type: 3}
+  m_Script: {fileID: 11500000, guid: fdbeaf5f7eac8e543bb4649910d2b3df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   agent: {fileID: 0}
   agentDoneOnGroundContact: 0
   penalizeGroundContact: 0
-  groundContactPenalty: -1
+  groundContactPenalty: 0
   touchingGround: 0
 --- !u!1 &4845971001588102158
 GameObject:
@@ -2031,13 +2031,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 4845971001588102158}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2666e257ea992476cae0f7f163165e71, type: 3}
+  m_Script: {fileID: 11500000, guid: fdbeaf5f7eac8e543bb4649910d2b3df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   agent: {fileID: 0}
   agentDoneOnGroundContact: 0
   penalizeGroundContact: 0
-  groundContactPenalty: -1
+  groundContactPenalty: 0
   touchingGround: 0
 --- !u!1 &4845971001715176661
 GameObject:
@@ -2049,6 +2049,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4845971001715176651}
   - component: {fileID: 4845971001715176648}
+  - component: {fileID: -769270403507129051}
   - component: {fileID: 4845971001715176662}
   - component: {fileID: 5095863700680193760}
   - component: {fileID: 6829777765202707125}
@@ -2109,6 +2110,20 @@ MonoBehaviour:
   m_UseChildActuators: 1
   m_DeterministicInference: 0
   m_ObservableAttributeHandling: 0
+--- !u!114 &-769270403507129051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4845971001715176661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea94cc1d60e47c48b6d474939d22a79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BodyStateMonitor
+  body: {fileID: 4845971001588102148}
+  m_OverturnTimer: 0
 --- !u!114 &4845971001715176662
 MonoBehaviour:
   m_ObjectHideFlags: 0

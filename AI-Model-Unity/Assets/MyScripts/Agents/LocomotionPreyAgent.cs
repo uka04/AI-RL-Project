@@ -17,6 +17,8 @@ public class LocomotionPreyAgent : Agent
     private OrientationCubeController m_OrientationCube;
     private MovementGoalVisualizer m_GoalVisualizer;
     private DistanceSensor m_DistanceSensor;
+    private TerrainHeightSensor m_TerrainHeightSensor;
+    private BodyStateMonitor m_BodyStateMonitor;
 
     private Rigidbody[] m_BodyRigidbodies;
     private Collider[] m_BodyColliders;
@@ -44,7 +46,7 @@ public class LocomotionPreyAgent : Agent
     [SerializeField] private bool m_IsStopGoal;         // 현재 명령이 정지 명령인지 여부
 
     // ==============================
-    // Reward Debug
+    // Debug
     // ==============================
 
     [Header("Reward Debug")]
@@ -71,6 +73,12 @@ public class LocomotionPreyAgent : Agent
 
         m_DistanceSensor =
             GetComponent<DistanceSensor>();
+
+        m_TerrainHeightSensor =
+            GetComponent<TerrainHeightSensor>();
+
+        m_BodyStateMonitor = 
+            GetComponent<BodyStateMonitor>();
 
         // 신체 및 관절 등록
         m_JdController.SetupBodyPart(body);
@@ -99,6 +107,12 @@ public class LocomotionPreyAgent : Agent
 
     public override void OnEpisodeBegin()
     {
+        // 전복 지속 시간 초기화
+        m_BodyStateMonitor.ResetState();
+
+        // 환경 초기화
+        m_Environment.ResetEnvironment();
+
         // 기본 신체 자세 복원
         foreach (var bodyPart in m_JdController.bodyPartsDict.Values)
         {
@@ -229,6 +243,28 @@ public class LocomotionPreyAgent : Agent
             cubeTransform.InverseTransformDirection(
                 actualVelocity
             )
+        );
+
+        // 하향 지형 감지
+        m_TerrainHeightSensor.Scan();
+
+        // 주변 상대 높이
+        foreach (float height in
+            m_TerrainHeightSensor.NormalizedHeights)
+        {
+            sensor.AddObservation(height);
+        }
+
+        // 주변 표면 감지 여부
+        foreach (bool detected in
+            m_TerrainHeightSensor.HitDetected)
+        {
+            sensor.AddObservation(detected);
+        }
+
+        // 기준 지면 감지 여부
+        sensor.AddObservation(
+            m_TerrainHeightSensor.ReferenceDetected
         );
     }
 
@@ -370,9 +406,18 @@ public class LocomotionPreyAgent : Agent
 
     void FixedUpdate()
     {
-        // 추락 감지
-        if (m_Environment.IsFall(body.position))
+        // 신체 실패 상태 검사
+        BodyFailureType failureType =
+            m_BodyStateMonitor.CheckFailure(
+                Time.fixedDeltaTime
+            );
+
+        if (failureType != BodyFailureType.None)
         {
+            AddReward(
+                m_BodyStateMonitor.GetFailurePenalty(failureType)
+            );
+
             EndEpisode();
             return;
         }
@@ -400,16 +445,12 @@ public class LocomotionPreyAgent : Agent
             Time.fixedDeltaTime
         );
 
-        // body 접촉 페널티
-        if (m_Environment.useBodyContactPenalty &&
-            m_JdController.bodyPartsDict[body]
-            .groundContact.touchingGround)
-        {
-            AddReward(
-                -m_Environment.bodyContactPenaltyPerSecond *
+        // 몸체 접촉 패널티 
+        AddReward(
+            m_BodyStateMonitor.GetBodyContactPenalty(
                 Time.fixedDeltaTime
-            );
-        }
+            )
+        );
 
         UpdateMovementGoal();
     }
